@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenChunk &amp; SilverBell — Holiday Magic</title>
+  <!-- Gold Bell Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffe999'/%3E%3Cstop offset='100%25' stop-color='%23c78d1c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 8c-9 0-15 7-15 17v12l-5 7h40l-5-7V25c0-10-6-17-15-17z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='48' r='5' fill='%23b57a12'/%3E%3Ccircle cx='32' cy='7' r='3' fill='%23ffe999'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #132c24 0%, #07120e 70%, #030806 100%);
+      color: #fdf6e3;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Main interactive stage holding the exact GIF */
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(240, 200, 105, 0.28);
+      background: #0b1c17;
+      user-select: none;
+    }
+
+    .gif-bg {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    /* Canvas for magical golden sparkles on tap */
+    #sparkle-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Invisible clickable hotspots aligned precisely over your GIF */
+    .hotspot {
+      position: absolute;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 5;
+      border-radius: 50%;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .hotspot:hover,
+    .hotspot:focus-visible {
+      outline: none;
+      box-shadow: 0 0 28px rgba(255, 223, 128, 0.55), inset 0 0 18px rgba(255, 240, 180, 0.35);
+    }
+
+    /* GoldenChunk (larger gold charm on the left) */
+    #hotspot-gold {
+      left: 25%;
+      top: 39%;
+      width: 26%;
+      height: 49%;
+    }
+
+    /* SilverBell (smaller silver charm on the right) */
+    #hotspot-silver {
+      left: 54%;
+      top: 47%;
+      width: 19%;
+      height: 35%;
+    }
+
+    /* Sign / bell hotspot in the bottom-right corner ("Tap on Charms for Magic!" + gold bell) */
+    #hotspot-bell {
+      left: 76%;
+      top: 71%;
+      width: 23%;
+      height: 27%;
+      border-radius: 18px;
+      text-decoration: none;
+    }
+
+    /* Subtle floating sound toggle in top-right */
+    .audio-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      background: rgba(12, 26, 21, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 221, 130, 0.45);
+      color: #ffe8a3;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .audio-btn:hover {
+      background: rgba(25, 52, 42, 0.85);
+      transform: scale(1.06);
+    }
+
+    /* Accessible control bar underneath the GIF */
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid rgba(245, 208, 120, 0.5);
+      background: linear-gradient(135deg, rgba(22, 48, 39, 0.92), rgba(11, 25, 20, 0.96));
+      color: #ffedc0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      border-color: #ffd970;
+      box-shadow: 0 12px 26px rgba(255, 212, 102, 0.22);
+    }
+
+    .pill-btn.gold-cta {
+      background: linear-gradient(135deg, #f6d365, #c89116);
+      color: #1c1303;
+      border-color: #ffe99e;
+      font-weight: 600;
+    }
+
+    /* Wish reveal overlay modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 10, 8, 0.72);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .modal-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .wish-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, #fff9ec 0%, #f5e6c8 100%);
+      color: #24190e;
+      border-radius: 22px;
+      padding: 34px 28px 26px;
+      text-align: center;
+      border: 2px solid #d4a644;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 215, 110, 0.28);
+      transform: translateY(18px) scale(0.94);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.show .wish-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .wish-card.silver-theme {
+      background: linear-gradient(160deg, #f8fafd 0%, #e1e7ef 100%);
+      border-color: #9ba7b8;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(210, 224, 245, 0.35);
+    }
+
+    .wish-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.2rem, 6vw, 2.9rem);
+      color: #9a6b0d;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .wish-card.silver-theme .wish-title {
+      color: #3f4f66;
+    }
+
+    .wish-body {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #3b2c1a;
+      margin-bottom: 22px;
+    }
+
+    .wish-card.silver-theme .wish-body {
+      color: #2f3b4c;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .modal-btn.primary {
+      background: linear-gradient(135deg, #c9921d, #8d6109);
+      color: #fffaf0;
+    }
+
+    .wish-card.silver-theme .modal-btn.primary {
+      background: linear-gradient(135deg, #64748b, #334155);
+      color: #f8fafc;
+    }
+
+    .modal-btn.secondary {
+      background: rgba(0, 0, 0, 0.08);
+      color: #2d2115;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="stage" aria-label="GoldenChunk and SilverBell Holiday Card">
+    <!-- Your exact animated GIF -->
+    <img
+      src="Gemini_Generated_Gif_cae17ee4300abbfa.gif"
+      alt="GoldenChunk and SilverBell charms hanging from a snowy pine tree"
+      class="gif-bg"
+    />
+
+    <!-- Sparkle burst layer -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Sound toggle -->
+    <button id="audio-toggle" class="audio-btn" type="button" aria-label="Toggle Christmas jingle sound" title="Sound On/Off">
+      🔊
+    </button>
+
+    <!-- Clickable hotspots directly on the GIF -->
+    <button id="hotspot-gold" class="hotspot" type="button" aria-label="Tap GoldenChunk for magic"></button>
+    <button id="hotspot-silver" class="hotspot" type="button" aria-label="Tap SilverBell for magic"></button>
+    <!-- Update the href below once you have the exact BubbleBunnys Christmas page URL -->
+    <a id="hotspot-bell" class="hotspot" href="https://bubblebunnys.com/" target="_blank" rel="noopener noreferrer" aria-label="Shop BubbleBunnys" title="Shop BubbleBunnys"></a>
+  </main>
+
+  <nav class="controls" aria-label="Charm controls">
+    <button type="button" class="pill-btn" data-charm="gold">✨ Tap GoldenChunk</button>
+    <button type="button" class="pill-btn" data-charm="silver">❄️ Tap SilverBell</button>
+    <!-- Update this href to your exact Christmas shop link when ready -->
+    <a href="https://bubblebunnys.com/" target="_blank" rel="noopener noreferrer" class="pill-btn gold-cta">🔔 Shop BubbleBunnys</a>
+  </nav>
+
+  <!-- Wish Reveal Modal -->
+  <div id="wish-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+    <div id="wish-card" class="wish-card">
+      <h2 id="wish-title" class="wish-title"></h2>
+      <p id="wish-body" class="wish-body"></p>
+      <div class="modal-actions">
+        <a href="https://bubblebunnys.com/" target="_blank" rel="noopener noreferrer" class="modal-btn primary">🔔 Shop BubbleBunnys</a>
+        <button id="close-modal" type="button" class="modal-btn secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('sparkle-canvas');
+      const ctx = canvas.getContext('2d');
+      const stage = document.querySelector('.stage');
+      const modal = document.getElementById('wish-modal');
+      const wishCard = document.getElementById('wish-card');
+      const wishTitle = document.getElementById('wish-title');
+      const wishBody = document.getElementById('wish-body');
+      const closeModalBtn = document.getElementById('close-modal');
+      const audioToggle = document.getElementById('audio-toggle');
+
+      let soundEnabled = true;
+      let particles = [];
+      let animId = null;
+      let modalTimer = null;
+
+      function resizeCanvas() {
+        canvas.width = stage.clientWidth;
+        canvas.height = stage.clientHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // Web Audio synthesized music-box Christmas jingle
+      function playJingle(type) {
+        if (!soundEnabled) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ac = new AudioCtx();
+        const now = ac.currentTime;
+
+        const notes = type === 'gold'
+          ? [659.25, 659.25, 659.25, 783.99, 1046.5] // E5 E5 E5 G5 C6
+          : [783.99, 987.77, 1174.66, 1567.98];      // G5 B5 D6 G6
+
+        notes.forEach((freq, i) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sine';
+          const start = now + i * 0.14;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.14, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.65);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(start);
+          osc.stop(start + 0.68);
+        });
+      }
+
+      function spawnSparkles(relX, relY) {
+        const cx = canvas.width * relX;
+        const cy = canvas.height * relY;
+        const colors = ['#fff6cc', '#ffd966', '#ffbe3d', '#ffffff', '#ffe7a0'];
+
+        for (let i = 0; i < 65; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.6 + Math.random() * 5.2;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            size: 2 + Math.random() * 4.5,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.016,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+        if (!animId) animateSparkles();
+      }
+
+      function animateSparkles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter((p) => p.alpha > 0.02);
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.alpha -= p.decay;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = '#ffd56b';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(animateSparkles);
+        } else {
+          animId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function triggerCharm(charm) {
+        if (modalTimer) clearTimeout(modalTimer);
+        playJingle(charm);
+
+        if (charm === 'gold') {
+          spawnSparkles(0.38, 0.62);
+          wishCard.classList.remove('silver-theme');
+          wishTitle.textContent = 'Hope you had a Very Merry Christmas!';
+          wishBody.textContent = 'Wishing you a happy holiday and many more from GoldenChunk and its creators.';
+        } else {
+          spawnSparkles(0.63, 0.64);
+          wishCard.classList.add('silver-theme');
+          wishTitle.textContent = 'Happy New Year!';
+          wishBody.textContent = 'from SilverBell.';
+        }
+
+        // Reveal message as the magic dust begins to fade
+        modalTimer = setTimeout(() => {
+          modal.classList.add('show');
+        }, 650);
+      }
+
+      document.getElementById('hotspot-gold').addEventListener('click', () => triggerCharm('gold'));
+      document.getElementById('hotspot-silver').addEventListener('click', () => triggerCharm('silver'));
+      document.querySelectorAll('[data-charm]').forEach((btn) => {
+        btn.addEventListener('click', () => triggerCharm(btn.getAttribute('data-charm')));
+      });
+
+      closeModalBtn.addEventListener('click', () => modal.classList.remove('show'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('show');
+      });
+
+      audioToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        audioToggle.textContent = soundEnabled ? '🔊' : '🔇';
+      });
+    })();
+  </script>
+</body>
+</html>
