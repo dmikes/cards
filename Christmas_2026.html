@@ -51,7 +51,7 @@
 
     .headline {
       position: absolute;
-      top: 4%;
+      top: 13%;
       left: 50%;
       transform: translateX(-50%);
       width: 92%;
@@ -109,12 +109,12 @@
     }
     .charm-button.gold {
       left: 20%;
-      top: 12%;
+      top: 22%;
       width: 28%;
     }
     .charm-button.silver {
       left: 51%;
-      top: 17%;
+      top: 27%;
       width: 22%;
     }
     .charm-button.gold:hover {
@@ -124,6 +124,7 @@
       filter: drop-shadow(0 0 18px rgba(215, 232, 255, 0.75));
     }
 
+    /* Unchanged position */
     .child-finger {
       position: absolute;
       left: 38%;
@@ -148,7 +149,7 @@
       70% { transform: translate(0, 0) rotate(0deg); }
     }
 
-    /* Hotspot aligned over the bottom-right wooden plaque in card-bg.png */
+    /* Unchanged hotspot aligned over the bottom-right wooden plaque in card-bg.png */
     .wooden-sign-hotspot {
       position: absolute;
       right: 6.5%;
@@ -453,7 +454,7 @@
         if (modalTimer) clearTimeout(modalTimer);
         if (!isMuted) tryStartMusic();
         goldPhys.vel = -5.5;
-        spawnPixieDust(0.34, 0.56, 'gold');
+        spawnPixieDust(0.34, 0.62, 'gold');
         wishCard.className = 'wish-card gold-theme';
         wishTitle.textContent = 'Hoping you had a Wonderful Christmas!';
         wishSubtitle.textContent = '';
@@ -464,7 +465,7 @@
         if (modalTimer) clearTimeout(modalTimer);
         if (!isMuted) tryStartMusic();
         silverPhys.vel = 5.5;
-        spawnPixieDust(0.62, 0.56, 'silver');
+        spawnPixieDust(0.62, 0.62, 'silver');
         wishCard.className = 'wish-card silver-theme';
         wishTitle.textContent = 'Happy New Year to All!';
         wishSubtitle.textContent = 'From the entire BubbleBunnys Team';
