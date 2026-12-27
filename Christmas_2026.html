@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Merry Christmas &amp; Happy New Year — BubbleBunnys</title>
+  <link rel="icon" type="image/png" href="silver-charm.png" />
+  <link rel="apple-touch-icon" href="silver-charm.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
@@ -17,11 +19,12 @@
 
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       background: #06130e;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: clamp(8px, 2.5vw, 18px);
       overflow-x: hidden;
       font-family: 'Playfair Display', Georgia, serif;
     }
@@ -31,7 +34,6 @@
       width: 100%;
       max-width: 980px;
       aspect-ratio: 16 / 9;
-      min-height: 420px;
       border-radius: 22px;
       overflow: hidden;
       background: #07140e;
@@ -51,18 +53,22 @@
 
     .headline {
       position: absolute;
-      top: 13%;
+      top: 10%;
       left: 50%;
       transform: translateX(-50%);
-      width: 92%;
+      width: 96%;
+      padding: 28px 18px 10px;
+      overflow: visible;
       text-align: center;
       pointer-events: none;
       z-index: 2;
     }
     .headline .merry {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.4rem, 6.5vw, 4.9rem);
-      line-height: 0.92;
+      font-size: clamp(2.15rem, 6.2vw, 4.8rem);
+      line-height: 1.25;
+      padding-top: 0.22em;
+      display: inline-block;
       background: linear-gradient(180deg, #fffbe0 0%, #f5cf6e 52%, #c78d1c 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -71,10 +77,11 @@
     }
     .headline .newyear {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(1.25rem, 3vw, 2.2rem);
+      font-size: clamp(1.15rem, 2.9vw, 2.15rem);
+      line-height: 1.2;
       color: #fff2c4;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-      margin-top: -2px;
+      margin-top: -6px;
       margin-left: 16%;
     }
 
@@ -185,6 +192,45 @@
     .sound-btn:hover {
       transform: scale(1.08);
       background: rgba(25, 42, 34, 0.88);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 8px;
+      }
+      .card-stage {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 16px;
+      }
+      .headline {
+        top: 6%;
+        padding: 18px 8px 6px;
+      }
+      .headline .merry {
+        font-size: clamp(2rem, 9.5vw, 3rem);
+      }
+      .headline .newyear {
+        font-size: clamp(1.05rem, 4.6vw, 1.5rem);
+        margin-left: 8%;
+      }
+      .charm-button.gold {
+        left: 16%;
+        top: 24%;
+        width: 33%;
+      }
+      .charm-button.silver {
+        left: 50%;
+        top: 29%;
+        width: 26%;
+      }
+      .sound-btn {
+        top: 10px;
+        right: 10px;
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+      }
     }
 
     .modal-backdrop {
