@@ -8,7 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       min-height: 100vh;
       background: #06130e;
@@ -19,6 +25,7 @@
       overflow-x: hidden;
       font-family: 'Playfair Display', Georgia, serif;
     }
+
     .card-stage {
       position: relative;
       width: 100%;
@@ -31,6 +38,7 @@
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(242, 206, 120, 0.28);
       user-select: none;
     }
+
     .bg-photo {
       position: absolute;
       inset: 0;
@@ -40,7 +48,38 @@
       z-index: 1;
       pointer-events: none;
     }
-    #snow-canvas, #pixie-canvas {
+
+    .headline {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      text-align: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .headline .merry {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 6.5vw, 4.9rem);
+      line-height: 0.92;
+      background: linear-gradient(180deg, #fffbe0 0%, #f5cf6e 52%, #c78d1c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.85));
+    }
+    .headline .newyear {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.25rem, 3vw, 2.2rem);
+      color: #fff2c4;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      margin-top: -2px;
+      margin-left: 16%;
+    }
+
+    #snow-canvas,
+    #pixie-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -49,6 +88,78 @@
     }
     #snow-canvas { z-index: 3; }
     #pixie-canvas { z-index: 9; }
+
+    .charm-button {
+      position: absolute;
+      transform-origin: 50% 0%;
+      background: transparent;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      z-index: 5;
+      will-change: transform;
+      transition: filter 0.25s ease;
+    }
+    .charm-button img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+    }
+    .charm-button.gold {
+      left: 20%;
+      top: 12%;
+      width: 28%;
+    }
+    .charm-button.silver {
+      left: 51%;
+      top: 17%;
+      width: 22%;
+    }
+    .charm-button.gold:hover {
+      filter: drop-shadow(0 0 18px rgba(255, 215, 100, 0.72));
+    }
+    .charm-button.silver:hover {
+      filter: drop-shadow(0 0 18px rgba(215, 232, 255, 0.75));
+    }
+
+    .child-finger {
+      position: absolute;
+      left: 38%;
+      bottom: -8%;
+      width: 27%;
+      pointer-events: none;
+      z-index: 7;
+      transform-origin: 85% 95%;
+      animation: fingerTap 3.6s ease-in-out infinite;
+    }
+    .child-finger img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: rotate(14deg);
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.6));
+    }
+    @keyframes fingerTap {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      45% { transform: translate(-6px, -8px) rotate(-2deg); }
+      55% { transform: translate(-9px, -11px) rotate(-3deg); }
+      70% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    /* Hotspot aligned over the bottom-right wooden plaque in card-bg.png */
+    .wooden-sign-hotspot {
+      position: absolute;
+      right: 6.5%;
+      bottom: 9.5%;
+      width: 27.5%;
+      height: 31%;
+      z-index: 8;
+      border-radius: 18px;
+      cursor: pointer;
+      background: transparent;
+    }
 
     .sound-btn {
       position: absolute;
@@ -61,76 +172,26 @@
       border: 1px solid rgba(255, 224, 140, 0.5);
       background: rgba(15, 24, 20, 0.72);
       backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       color: #ffe8a3;
       font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-
-    .charm-button {
-      position: absolute;
-      transform-origin: 50% 0%;
-      background: transparent;
-      border: none;
-      outline: none;
-      cursor: pointer;
-      z-index: 5;
-      will-change: transform;
+    .sound-btn:hover {
+      transform: scale(1.08);
+      background: rgba(25, 42, 34, 0.88);
     }
-    .charm-button img { width: 100%; height: auto; display: block; pointer-events: none; }
-    .charm-button.gold { left: 21%; top: 15%; width: 27%; }
-    .charm-button.silver { left: 52%; top: 19%; width: 21%; }
-
-    .child-finger {
-      position: absolute;
-      left: 41%;
-      bottom: -4%;
-      width: 26%;
-      pointer-events: none;
-      z-index: 7;
-      transform-origin: bottom right;
-      animation: fingerTap 3.6s ease-in-out infinite;
-    }
-    .child-finger img { width: 100%; height: auto; display: block; }
-    @keyframes fingerTap {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      45% { transform: translate(-6px, -8px) rotate(-2deg); }
-      55% { transform: translate(-9px, -11px) rotate(-3deg); }
-      70% { transform: translate(0, 0) rotate(0deg); }
-    }
-
-    .wooden-sign {
-      position: absolute;
-      right: 3%;
-      bottom: 5%;
-      z-index: 8;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .sign-plaque {
-      position: relative;
-      background: linear-gradient(160deg, #ecd0a2 0%, #c9a165 65%, #b18648 100%);
-      color: #2f1f0c;
-      border: 2.5px solid #785324;
-      border-radius: 14px;
-      padding: 11px 18px;
-      text-align: center;
-      font-weight: 700;
-      font-size: clamp(0.82rem, 1.5vw, 1.05rem);
-      line-height: 1.22;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
-    }
-    .sign-bell { position: absolute; right: -14px; bottom: -12px; font-size: 1.65rem; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(4, 10, 8, 0.72);
       backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -140,35 +201,76 @@
       pointer-events: none;
       transition: opacity 0.35s ease;
     }
-    .modal-backdrop.show { opacity: 1; pointer-events: auto; }
+    .modal-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
     .wish-card {
       width: 100%;
       max-width: 450px;
       border-radius: 22px;
       padding: 36px 28px 28px;
       text-align: center;
+      transform: translateY(16px) scale(0.94);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.show .wish-card {
+      transform: translateY(0) scale(1);
     }
     .wish-card.gold-theme {
       background: linear-gradient(160deg, #fff9ec 0%, #f5e5c4 100%);
       border: 2px solid #d4a644;
       color: #2c1e0c;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 215, 110, 0.32);
     }
     .wish-card.silver-theme {
       background: linear-gradient(160deg, #f8fbff 0%, #e1e8f0 100%);
       border: 2px solid #9aa8b8;
       color: #223042;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 42px rgba(205, 224, 248, 0.35);
     }
-    .wish-title { font-family: 'Great Vibes', cursive; font-size: clamp(2.2rem, 6vw, 2.95rem); line-height: 1.15; margin-bottom: 14px; }
-    .wish-subtitle { font-size: 1.12rem; line-height: 1.5; margin-bottom: 24px; }
+    .wish-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.2rem, 6vw, 2.95rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .wish-card.gold-theme .wish-title { color: #9a6b0d; }
+    .wish-card.silver-theme .wish-title { color: #3d4f66; }
+    .wish-subtitle {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.12rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
     .close-btn {
-      border: none; border-radius: 999px; padding: 10px 26px;
-      font-family: 'Playfair Display', Georgia, serif; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .wish-card.gold-theme .close-btn {
+      background: linear-gradient(135deg, #c9921d, #8d6109);
+      color: #fffaf0;
+    }
+    .wish-card.silver-theme .close-btn {
+      background: linear-gradient(135deg, #64748b, #334155);
+      color: #f8fafc;
     }
   </style>
 </head>
 <body>
   <main class="card-stage" aria-label="GoldenChunk and SilverBell Holiday Card">
-    <img class="bg-photo" src="card-bg.jpg" alt="Snow-brushed pine tree holiday card background" />
+    <img class="bg-photo" src="card-bg.png" alt="Snow-brushed pine tree holiday card background" />
+
+    <header class="headline">
+      <div class="merry">Merry Christmas</div>
+      <div class="newyear">and Happy New Year!</div>
+    </header>
+
     <canvas id="snow-canvas"></canvas>
 
     <button id="charm-gold" class="charm-button gold" type="button" aria-label="Tap GoldenChunk for Christmas wish">
@@ -183,9 +285,13 @@
       <img src="finger-copper.png" alt="" />
     </div>
 
-    <a class="wooden-sign" href="https://bubblebunnys.com/pages/holiday-shopping" target="_blank" rel="noopener noreferrer">
-      <div class="sign-plaque">Tap on Charms<br />for Magic!<span class="sign-bell">🔔</span></div>
-    </a>
+    <a
+      class="wooden-sign-hotspot"
+      href="https://bubblebunnys.com/pages/holiday-shopping"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Shop BubbleBunnys Holiday Collection"
+    ></a>
 
     <canvas id="pixie-canvas"></canvas>
     <button id="sound-btn" class="sound-btn" type="button" aria-label="Toggle music">🔊</button>
@@ -208,19 +314,21 @@
       const sCtx = snowCanvas.getContext('2d');
       const pixieCanvas = document.getElementById('pixie-canvas');
       const pCtx = pixieCanvas.getContext('2d');
+
       const charmGold = document.getElementById('charm-gold');
       const charmSilver = document.getElementById('charm-silver');
       const bgMusic = document.getElementById('bg-music');
       const soundBtn = document.getElementById('sound-btn');
+
       const modal = document.getElementById('wish-modal');
       const wishCard = document.getElementById('wish-card');
       const wishTitle = document.getElementById('wish-title');
       const wishSubtitle = document.getElementById('wish-subtitle');
+      const closeModalBtn = document.getElementById('close-modal');
 
-      let isMuted = false, hasStartedAudio = false, modalTimer = null;
-      const goldPhys = { angle: -2.2, vel: 0, baseFreq: 0.0014, baseAmp: 2.3 };
-      const silverPhys = { angle: 2.6, vel: 0, baseFreq: 0.0017, baseAmp: 2.7 };
-      let pixieParticles = [];
+      let isMuted = false;
+      let hasStartedAudio = false;
+      let modalTimer = null;
 
       function resize() {
         snowCanvas.width = pixieCanvas.width = stage.clientWidth;
@@ -229,53 +337,90 @@
       resize();
       window.addEventListener('resize', resize);
 
-      const snowflakes = Array.from({ length: 65 }, () => ({
-        x: Math.random() * 980, y: Math.random() * 551,
-        r: 1.2 + Math.random() * 2.8, vy: 0.45 + Math.random() * 1.15,
-        vx: -0.35 + Math.random() * 0.7, a: 0.32 + Math.random() * 0.55
+      const snowflakes = Array.from({ length: 70 }, () => ({
+        x: Math.random() * 980,
+        y: Math.random() * 551,
+        r: 1.1 + Math.random() * 2.5,
+        vy: 0.4 + Math.random() * 0.95,
+        vx: -0.3 + Math.random() * 0.6,
+        swayPhase: Math.random() * Math.PI * 2,
+        a: 0.28 + Math.random() * 0.52
       }));
 
+      const goldPhys = { angle: -2.2, vel: 0, baseFreq: 0.0014, baseAmp: 2.3 };
+      const silverPhys = { angle: 2.6, vel: 0, baseFreq: 0.0017, baseAmp: 2.7 };
+      let pixieParticles = [];
+
       function spawnPixieDust(relX, relY, type) {
-        const cx = pixieCanvas.width * relX, cy = pixieCanvas.height * relY;
+        const cx = pixieCanvas.width * relX;
+        const cy = pixieCanvas.height * relY;
         const palette = type === 'gold'
           ? ['#fffbe0', '#ffe066', '#ffbd2e', '#ffffff', '#ffd24c']
           : ['#ffffff', '#e6f2ff', '#c9d9eb', '#dbeafe', '#f8fafc'];
-        const glow = type === 'gold' ? '#ffd54f' : '#cbd5e1';
+        const glowColor = type === 'gold' ? '#ffd54f' : '#cbd5e1';
+
         for (let i = 0; i < 80; i++) {
-          const ang = Math.random() * Math.PI * 2, spd = 1.4 + Math.random() * 5.6;
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.4 + Math.random() * 5.6;
           pixieParticles.push({
-            x: cx + (Math.random() - 0.5) * 44, y: cy + (Math.random() - 0.5) * 44,
-            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5,
-            size: 1.8 + Math.random() * 4.2, alpha: 1,
+            x: cx + (Math.random() - 0.5) * 44,
+            y: cy + (Math.random() - 0.5) * 44,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 1.5,
+            size: 1.8 + Math.random() * 4.2,
+            alpha: 1,
             decay: 0.011 + Math.random() * 0.014,
-            color: palette[Math.floor(Math.random() * palette.length)], glow
+            color: palette[Math.floor(Math.random() * palette.length)],
+            glow: glowColor
           });
         }
       }
 
       function animate(ts) {
-        goldPhys.vel *= 0.94; goldPhys.angle = (goldPhys.angle + goldPhys.vel) * 0.93;
-        silverPhys.vel *= 0.94; silverPhys.angle = (silverPhys.angle + silverPhys.vel) * 0.93;
-        charmGold.style.transform = `rotate(${(Math.sin(ts * goldPhys.baseFreq) * goldPhys.baseAmp + goldPhys.angle).toFixed(2)}deg)`;
-        charmSilver.style.transform = `rotate(${(Math.sin(ts * silverPhys.baseFreq + 1.2) * silverPhys.baseAmp + silverPhys.angle).toFixed(2)}deg)`;
+        goldPhys.vel *= 0.94;
+        goldPhys.angle = (goldPhys.angle + goldPhys.vel) * 0.93;
+        silverPhys.vel *= 0.94;
+        silverPhys.angle = (silverPhys.angle + silverPhys.vel) * 0.93;
+
+        const gAngle = Math.sin(ts * goldPhys.baseFreq) * goldPhys.baseAmp + goldPhys.angle;
+        const sAngle = Math.sin(ts * silverPhys.baseFreq + 1.2) * silverPhys.baseAmp + silverPhys.angle;
+        charmGold.style.transform = `rotate(${gAngle.toFixed(2)}deg)`;
+        charmSilver.style.transform = `rotate(${sAngle.toFixed(2)}deg)`;
 
         sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
         for (const f of snowflakes) {
-          f.y += f.vy; f.x += f.vx;
-          if (f.y > snowCanvas.height) { f.y = -4; f.x = Math.random() * snowCanvas.width; }
-          if (f.x > snowCanvas.width) f.x = 0; if (f.x < 0) f.x = snowCanvas.width;
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(ts * 0.001 + f.swayPhase) * 0.25;
+          if (f.y > snowCanvas.height) {
+            f.y = -4;
+            f.x = Math.random() * snowCanvas.width;
+          }
+          if (f.x > snowCanvas.width) f.x = 0;
+          if (f.x < 0) f.x = snowCanvas.width;
           sCtx.fillStyle = `rgba(255,255,255,${f.a})`;
-          sCtx.beginPath(); sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sCtx.fill();
+          sCtx.beginPath();
+          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sCtx.fill();
         }
 
         pCtx.clearRect(0, 0, pixieCanvas.width, pixieCanvas.height);
         pixieParticles = pixieParticles.filter((p) => p.alpha > 0.02);
         for (const p of pixieParticles) {
-          p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.alpha -= p.decay;
-          pCtx.save(); pCtx.globalAlpha = Math.max(0, p.alpha); pCtx.fillStyle = p.color;
-          pCtx.shadowBlur = 12; pCtx.shadowColor = p.glow;
-          pCtx.beginPath(); pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); pCtx.fill(); pCtx.restore();
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.055;
+          p.alpha -= p.decay;
+          pCtx.save();
+          pCtx.globalAlpha = Math.max(0, p.alpha);
+          pCtx.fillStyle = p.color;
+          pCtx.shadowBlur = 12;
+          pCtx.shadowColor = p.glow;
+          pCtx.beginPath();
+          pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.restore();
         }
+
         requestAnimationFrame(animate);
       }
       requestAnimationFrame(animate);
@@ -283,16 +428,25 @@
       bgMusic.volume = 0.55;
       function tryStartMusic() {
         if (isMuted) return;
-        bgMusic.play().then(() => { hasStartedAudio = true; soundBtn.textContent = '🔊'; }).catch(() => {});
+        bgMusic.play()
+          .then(() => { hasStartedAudio = true; soundBtn.textContent = '🔊'; })
+          .catch(() => {});
       }
       tryStartMusic();
-      window.addEventListener('pointerdown', () => { if (!hasStartedAudio && !isMuted) tryStartMusic(); }, { once: true });
+      window.addEventListener('pointerdown', () => {
+        if (!hasStartedAudio && !isMuted) tryStartMusic();
+      }, { once: true });
 
       soundBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         isMuted = !isMuted;
-        if (isMuted) { bgMusic.pause(); soundBtn.textContent = '🔇'; }
-        else { bgMusic.play().catch(() => {}); soundBtn.textContent = '🔊'; }
+        if (isMuted) {
+          bgMusic.pause();
+          soundBtn.textContent = '🔇';
+        } else {
+          bgMusic.play().catch(() => {});
+          soundBtn.textContent = '🔊';
+        }
       });
 
       charmGold.addEventListener('click', () => {
@@ -317,7 +471,7 @@
         modalTimer = setTimeout(() => modal.classList.add('show'), 550);
       });
 
-      document.getElementById('close-modal').addEventListener('click', () => modal.classList.remove('show'));
+      closeModalBtn.addEventListener('click', () => modal.classList.remove('show'));
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
     })();
   </script>
